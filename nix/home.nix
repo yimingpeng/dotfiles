@@ -19,6 +19,10 @@ in
     nil        # Nix language server, used by nvim's nil_ls (Mason can't build it: no cargo)
     nixfmt     # Nix formatter, invoked by nil_ls
     statix     # Nix linter, invoked by nil_ls for diagnostics
+    basedpyright          # Python language server (nvim lua/lsp.lua)
+    ruff                  # Python linter/formatter, also an LSP (`ruff server`)
+    bash-language-server  # shell LSP (nvim lua/lsp.lua)
+    tree-sitter           # CLI that nvim-treesitter (main branch) needs to compile parsers
     # the font everything renders in
     nerd-fonts.hack
     nodejs_22

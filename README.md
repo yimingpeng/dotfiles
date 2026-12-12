@@ -153,7 +153,7 @@ programs from home-manager's `programs.*` modules in `nix/home.nix`.
 
 | Tool | Purpose |
 | --- | --- |
-| `neovim` | Editor (LazyVim-based, config in the `nvim-config` repo) |
+| `neovim` | Editor (minimal config: catppuccin-mocha (+ tokyonight), flash, which-key, neo-tree, obsidian, telescope; in the `nvim-config` repo) |
 | `lazygit` | Terminal git UI |
 | `ripgrep` | Fast search |
 | `fd` | Fast find |
@@ -430,3 +430,84 @@ programs from home-manager's `programs.*` modules in `nix/home.nix`.
 - By 26/11/2026, also export `VAULT` from `.zshrc` (like `_ZO_DOCTOR`): panes
   from a long-running `herdr` server inherit `__HM_SESS_VARS_SOURCED=1`, so
   `hm-session-vars.sh` was skipped and nvim fell back to `~/My_Notes`.
+- By 13/12/2026, replaced the LazyVim-based `nvim` setup (in the
+  `nvim-config` repo) with a minimal from-scratch one: `init.lua` plus
+  `lua/plugins/{core,obsidian}.lua` with only catppuccin, flash.nvim,
+  telescope (obsidian.nvim's picker) and obsidian.nvim, to cut lag. The old
+  config is backed up at `~/Documents/My_Code/nvim-config-lazyvim-backup`.
+- By 13/12/2026, added tokyonight (now the active theme, the LazyVim default)
+  and which-key.nvim (the popup listing keys after `<space>`) to the minimal
+  `nvim` config; catppuccin stays installed as an alternative.
+- By 13/12/2026, mapped `<space><space>` to Telescope find files in the
+  minimal `nvim` config.
+- By 13/12/2026, added `<space>e` in the minimal `nvim` config to toggle the
+  built-in netrw as a left sidebar tree (no plugin).
+- By 13/12/2026, switched the minimal `nvim` config back to catppuccin as the
+  active theme (tokyonight kept, lazy-loaded), and replaced the netrw sidebar
+  with neo-tree (icons, catppuccin integration) on `<space>e`. Needs a Nerd
+  Font in the terminal for the icons.
+- By 13/12/2026, added render-markdown.nvim to the minimal `nvim` config
+  (markdown files only); obsidian.nvim's own UI stays off so this is the one
+  renderer.
+- By 13/12/2026, added LazyVim-style window keys to the minimal `nvim`
+  config: `<C-h/j/k/l>` to move between windows (including neo-tree),
+  `<C-arrows>` to resize, `<space>-` / `<space>|` to split below / right,
+  `<space>wd` to close.
+- By 13/12/2026, in the minimal `nvim` config's neo-tree, `h` collapses a
+  folder and `l` expands it (opens a file), like LazyVim.
+- By 13/12/2026, added a status bar (lualine: mode, git branch/diff, file
+  path), gitsigns, and lazygit.nvim (`<space>gg`) to the minimal `nvim`
+  config. The `lazygit` binary already comes from Nix.
+- By 13/12/2026, added LazyVim-style buffer and window keys to the minimal
+  `nvim` config (no bufferline): `<space>bb` other buffer, `<S-h>/<S-l>`
+  prev/next, `bd` delete, `bD` force delete, `bo` delete others, `bP` delete
+  all, `ww` other window, plus which-key groups for `b` and `w`.
+- By 13/12/2026, set which-key to the `helix` preset in the minimal `nvim`
+  config so the key popup floats at the bottom right like LazyVim.
+- By 13/12/2026, unmapped `<space>` inside neo-tree in the minimal `nvim`
+  config (it toggled folders instead of acting as the leader key).
+- By 13/12/2026, labelled the `f` and `g` which-key groups and gave all
+  groups and the split keys icons in the minimal `nvim` config, so the popup
+  no longer shows "+1 keymap" and mixed icons.
+- By 13/12/2026, switched the minimal `nvim` config to tokyonight-moon as the
+  active theme (catppuccin kept, lazy-loaded) and added a few LazyVim
+  quality-of-life keys: `<C-s>` save, `<esc>` clear search, `<`/`>` keep
+  selection, `j`/`k` on wrapped lines, `<space>qq` quit, `<space>fr` recent
+  files, `<space>,` buffers.
+- By 13/12/2026, added `lua/lsp.lua` to the minimal `nvim` config:
+  treesitter highlighting (nvim-treesitter; nvim only bundles a few parsers) for rust/python/shell/lua/nix/toml/json/yaml and the
+  built-in LSP client (no plugins) for rust-analyzer, basedpyright, ruff,
+  bash-language-server and nil, each enabled only if its binary is on PATH.
+  Keys: `gd`, `<space>cf` format, `<space>cd` line diagnostics.
+- By 13/12/2026, switched the minimal `nvim` config back to catppuccin-mocha
+  (tokyonight kept, lazy-loaded) and turned off render-markdown's heading
+  background bars and sign icons so markdown looks like VS Code's Catppuccin.
+  Cleared the stale `~/.local/share/nvim/site/{parser,queries}` from the old
+  LazyVim setup, which shadowed the new treesitter parsers and broke python.
+  rust-analyzer needs `rustup component add rust-analyzer` (the PATH one is a
+  rustup shim).
+- By 13/12/2026, nvim-treesitter `master` crashed render-markdown on nvim 0.12
+  (`get_node_text ... range` in query_predicates), so the minimal `nvim`
+  config now uses its `main` branch, which needs the `tree-sitter` CLI. Added
+  `tree-sitter`, `basedpyright`, `ruff` and `bash-language-server` to
+  `nix/home.nix` (run `./rebuild_nix.sh`; parsers install on the next nvim
+  start after that).
+- By 13/12/2026, added `<space>n` to the minimal `nvim` config: shows
+  `:messages` in a floating window (no plugin), and made the treesitter parser
+  install skip silently until the `tree-sitter` CLI exists.
+- By 13/12/2026, added mini.animate to the minimal `nvim` config (cursor
+  jump trail, smooth scroll, window open/close/resize animations).
+- By 13/12/2026, added mini.pairs (auto-close brackets/quotes) to the minimal
+  `nvim` config, and fixed `[[` note completion: nvim's built-in LSP
+  completion only fires on the server's trigger characters, so `lua/lsp.lua`
+  now also requests completion while typing word characters, and sets
+  `completeopt` to `menu,menuone,noselect,popup`.
+- By 13/12/2026, replaced the keystroke-triggered built-in LSP completion in
+  the minimal `nvim` config with blink.cmp (Rust fuzzy matcher; sources: lsp,
+  path, buffer, and only lsp + path for markdown). It fetches obsidian's `[[`
+  items once and filters locally, which removes the typing lag. Keys:
+  `<C-y>` accept, `<C-n>`/`<C-p>` select, `<C-space>` open, `<C-e>` close.
+  `lua/lsp.lua` is now required after lazy.nvim so it can pass blink's
+  capabilities to the language servers.
+- By 13/12/2026, removed mini.animate from the minimal `nvim` config (felt
+  laggy).
