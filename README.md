@@ -515,3 +515,10 @@ programs from home-manager's `programs.*` modules in `nix/home.nix`.
   neo-tree instead of netrw's raw listing: neo-tree is lazy-loaded, so netrw
   got there first; an `init` hook now loads neo-tree at startup when the
   argument is a directory.
+- By 13/12/2026, added bufferline.nvim (buffer tabs with catppuccin colours
+  and a neo-tree offset) to the minimal `nvim` config, and turned
+  `hide_dotfiles` on in neo-tree so dotfolders like `.claude` and `.obsidian`
+  are hidden (press `H` in the tree to show them).
+- By 13/12/2026, bufferline in the minimal `nvim` config no longer shows a tab
+  for the empty `[No Name]` buffer (nvim always keeps one) unless it has
+  unsaved text.
