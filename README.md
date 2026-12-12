@@ -511,3 +511,7 @@ programs from home-manager's `programs.*` modules in `nix/home.nix`.
   capabilities to the language servers.
 - By 13/12/2026, removed mini.animate from the minimal `nvim` config (felt
   laggy).
+- By 13/12/2026, `nvim <folder>` in the minimal `nvim` config now opens
+  neo-tree instead of netrw's raw listing: neo-tree is lazy-loaded, so netrw
+  got there first; an `init` hook now loads neo-tree at startup when the
+  argument is a directory.
