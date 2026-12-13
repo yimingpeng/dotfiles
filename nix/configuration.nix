@@ -57,7 +57,6 @@
       "rtk"           # Rust Token Killer - rewrites verbose shell output (git/tests) before agents read it
       "pngpaste"      # read clipboard images (obsidian.nvim :Obsidian paste_img)
       "gh"
-      "tailscale"
       "pre-commit"
       "kubeconform"
       "kubectl"
@@ -67,6 +66,7 @@
       "wezterm"
       "claude-code@latest" # tracks Homebrew's "latest" release channel (vs "stable" for plain claude-code)
       "alfred"
+      "tailscale-app" # GUI app + bundled CLI (replaces the CLI-only "tailscale" brew)
       "codexbar"
       "superwhisper"
       "visual-studio-code"

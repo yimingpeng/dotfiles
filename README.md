@@ -136,6 +136,7 @@ programs from home-manager's `programs.*` modules in `nix/home.nix`.
 | `telegram` | Telegram messenger (official native macOS client, not the cross-platform `telegram-desktop` Qt build) | n/a - app-managed |
 | `orbstack` | Container runtime (Docker Desktop replacement; bundles `docker`, `docker compose`, `buildx`). Free for personal use, paid license required for commercial/work use | `~/.orbstack/bin/` on PATH via `nix/home.nix` |
 | `ardia` | Ardia browser (Arc's sidebar + Dia's polish on Chromium, open source) | n/a - app-managed |
+| `tailscale-app` | Tailscale mesh VPN (GUI app with bundled `tailscale` CLI) | n/a - app-managed |
 
 ### Homebrew brews (CLI)
 
@@ -522,3 +523,6 @@ programs from home-manager's `programs.*` modules in `nix/home.nix`.
 - By 13/12/2026, bufferline in the minimal `nvim` config no longer shows a tab
   for the empty `[No Name]` buffer (nvim always keeps one) unless it has
   unsaved text.
+- By 13/12/2026, replaced the CLI-only `tailscale` brew with the
+  `tailscale-app` cask, so the Tailscale GUI app is managed by Homebrew
+  instead of a standalone tailscale.com install that rebuilds never upgraded.
